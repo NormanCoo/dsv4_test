@@ -1,0 +1,32 @@
+# Unified Off-Road Dataset Config (OTTD-7: 6 classes + ignore)
+# Data has been pre-processed by EdgeMambaSeg/tools/build_unified_dataset.py
+# Paths relative to dsv4_test/yomoseg/ root
+
+data_root: ../../data/unified_offroad
+
+# Class definitions
+nc: 6
+names:
+  0: Paved
+  1: Granular
+  2: Vegetation
+  3: Rough
+  4: Water
+  5: Obstacle
+
+# Class colors (RGB)
+colors:
+  0: [128, 128, 128]  # Gray
+  1: [0, 128, 0]      # Dark Green
+  2: [0, 255, 0]      # Green
+  3: [255, 255, 0]    # Yellow
+  4: [0, 0, 255]      # Blue
+  5: [255, 0, 0]      # Red
+
+# Loss weights (inverse frequency, can be auto-computed)
+class_weights: [0.5, 0.8, 0.3, 1.2, 1.5, 0.9]
+ignore_index: 255
+
+# Mean and std for normalization
+mean: [0.485, 0.456, 0.406]
+std: [0.229, 0.224, 0.225]

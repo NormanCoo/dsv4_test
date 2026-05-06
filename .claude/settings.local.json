@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c ' *)",
+      "Bash(python -c \"import torch; print\\(f'PyTorch {torch.__version__}, CUDA: {torch.cuda.is_available\\(\\)}'\\)\")",
+      "Read(//d/REAL/CS/**)",
+      "Read(//d//**)",
+      "Bash(python EdgeMambaSeg/tools/build_unified_dataset.py --rugd_dir data/rugd --goose_dir data/goose --rellis_dir data/rellis --synth_dir data/OffRoadSynth_archive --output_dir data/unified_offroad)",
+      "Bash(git --version)",
+      "Bash(git config *)",
+      "Bash(gh auth *)",
+      "Bash(ssh-keygen *)",
+      "Bash(winget install *)",
+      "Bash(git init *)",
+      "Bash(git add *)",
+      "Bash(du -sh yomoseg/)",
+      "Bash(du -sh ultralytics/)",
+      "Bash(du -sh MobileSAM/)"
+    ]
+  }
+}

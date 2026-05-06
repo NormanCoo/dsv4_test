@@ -1,0 +1,39 @@
+# YoMoSeg-T21: TinyViT-21M backbone + Lightweight decoder
+
+model:
+  backbone:
+    name: tiny_vit_21m
+    img_size: 512
+    embed_dims: [96, 192, 384, 576]
+    depths: [2, 2, 6, 2]
+    num_heads: [3, 6, 12, 18]
+    window_sizes: [7, 7, 14, 7]
+    pretrained: True
+
+  neck:
+    name: light_fpn
+    in_channels: [384, 576]
+    out_channels: [256, 256, 256]
+
+  decoder:
+    name: light_decoder
+    feat_channels: [256, 256, 256]
+    up_channels: [128, 64, 32]
+    num_classes: 6
+    use_aux: True
+
+train:
+  img_size: 512
+  batch_size: 8  # per GPU
+  epochs: 200
+  lr: 0.002
+  weight_decay: 0.02
+  warmup_epochs: 5
+  poly_power: 0.9
+  min_lr: 1.0e-6
+
+  loss:
+    ce_weight: 1.0
+    dice_weight: 0.3
+    aux_weight: 0.4
+    boundary_weight: 0.0
